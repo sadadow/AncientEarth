@@ -1,0 +1,173 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="About" description="Learn about Eli Adadow, founder of Ancient Earth School of Natural Building on Whidbey Island, WA.">
+
+  <div class="page-hero">
+    <h1>About</h1>
+    <p>The story behind Ancient Earth School of Natural Building.</p>
+  </div>
+
+  <!-- ===== BIO ===== -->
+  <section class="section section--white">
+    <div class="container bio-layout">
+      <div class="bio-image placeholder-img">
+        <span>Eli Adadow photo</span>
+      </div>
+      <div class="bio-text">
+        <h2>Eli Adadow</h2>
+        <p class="bio-tagline"><em>"I believe we are all natural builders at heart."</em></p>
+
+        <p>
+          Eli has been working in natural building since 1998, progressing through every role
+          in the craft — student, apprentice, worker, assistant, contractor, and instructor.
+          Experience spans residential structures, saunas, sanctuaries, and diverse building
+          systems including walls, roofs, floors, plasters, and ovens.
+        </p>
+
+        <p>
+          After graduating from Northern Michigan University's nursing program in 1985, Eli
+          worked as a traveling nurse before purchasing a century-old duplex in Denver in 1997.
+          Frustrated by the toxic materials and significant waste of conventional renovation,
+          a visit to a cob workshop in Oregon in 1998 sparked an immediate recognition of earthen
+          building practices observed during years of international travel through Peru, Nepal,
+          Tibet, India, and Africa.
+        </p>
+
+        <p>
+          From 1998 to 2001, Eli left nursing to pursue an intensive apprenticeship in natural
+          building along the West Coast, studying with respected practitioners and completing
+          multiple projects. Since relocating to Whidbey Island, Washington, the focus has been
+          on residential projects and teaching — grounded in the belief that <em>"education is
+          the key to change."</em>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PHILOSOPHY ===== -->
+  <section class="section section--tan">
+    <div class="container philosophy">
+      <h2>Our Philosophy</h2>
+      <div class="philosophy-grid">
+        <div class="philosophy-item">
+          <h3>Local &amp; Sustainable</h3>
+          <p>
+            We value the simplicity of using the earth beneath our feet to create form,
+            function, and durability. Natural building reduces dependence on industrial
+            materials and reconnects people to the land they live on.
+          </p>
+        </div>
+        <div class="philosophy-item">
+          <h3>Experiential Learning</h3>
+          <p>
+            The best way to learn natural building is to do it. Our workshops are hands-on
+            from the first moment — listening to your medium, experimenting, and discovering
+            what works for you in your context.
+          </p>
+        </div>
+        <div class="philosophy-item">
+          <h3>Community</h3>
+          <p>
+            Ancient Earth School emerged from the belief that the act of building together
+            is itself transformative. Workshops bring people into direct relationship with
+            each other and with the earth.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="section section--white">
+    <div class="container" style="text-align: center;">
+      <h2>Ready to Learn?</h2>
+      <p style="color: var(--color-text-light); max-width: 500px; margin: 0 auto 1.5rem;">
+        Browse our upcoming workshops or reach out to discuss a consulting project.
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/offerings" class="btn btn--dark">View Offerings</a>
+        <a href="/contact" class="btn btn--dark">Contact Eli</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .bio-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .placeholder-img {
+    background: #d6cbbf;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 0.85rem;
+    font-style: italic;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .bio-text h2 {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .bio-tagline {
+    font-size: 1.1rem;
+    color: var(--color-accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .bio-text p {
+    color: var(--color-text-light);
+    margin-bottom: 1rem;
+  }
+
+  .philosophy h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+  }
+
+  .philosophy-item {
+    background: var(--color-bg-white);
+    padding: 1.75rem;
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-accent);
+  }
+
+  .philosophy-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .philosophy-item p {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+  }
+
+  @media (max-width: 768px) {
+    .bio-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .placeholder-img {
+      min-height: 240px;
+    }
+  }
+</style>

@@ -1,0 +1,171 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const workshops = [
+  {
+    title: 'The Clay Oven Workshop',
+    description: `Participants learn foundational natural building techniques while constructing a functional pizza oven from sand and clay. The course covers material sourcing and the three primary natural building materials. Together we sculpt sand and clay into a "culinary mandala" — capable of producing Argentinian empanadas, Italian calzones, focaccia, and flat breads.`,
+  },
+  {
+    title: 'Basics of Natural Building',
+    description: `This introductory course examines natural materials used in building traditions around the globe. Students perform soil testing, then engage hands-on with local materials. The curriculum covers wall systems such as Cob, Adobe, Lite Straw Clay (Slip Straw), and more. Wear old clothes and prepare to get your hands dirty!`,
+  },
+  {
+    title: 'Lite-Straw Clay Workshop',
+    description: `Focused on slip-straw construction well-suited to the Pacific Northwest climate, this workshop covers material selection, sourcing, and appropriate applications. Participants build a practical project using the technique and leave with hands-on experience they can apply immediately.`,
+  },
+  {
+    title: 'Clay Oven Cooking Class',
+    description: `This culinary-focused session explores the differences between pizza ovens and baking ovens and their distinct purposes. Students learn firing techniques and preparation methods while preparing a variety of dishes. Attendees bring their own pizza toppings and a beverage to share — recipes included!`,
+  },
+];
+---
+
+<Layout title="Offerings" description="Natural building workshops and consulting services — Clay Oven, Slip Straw, Cob, and more on Whidbey Island, WA.">
+
+  <div class="page-hero">
+    <h1>Offerings</h1>
+    <p>Workshops, consulting, and design services rooted in the earth.</p>
+  </div>
+
+  <!-- ===== WORKSHOPS ===== -->
+  <section class="section section--white">
+    <div class="container">
+      <h2 class="section-heading">Workshops</h2>
+      <div class="workshop-list">
+        {workshops.map((w) => (
+          <article class="workshop-card">
+            <div class="workshop-img placeholder-img">
+              <span>{w.title} photo</span>
+            </div>
+            <div class="workshop-body">
+              <h3>{w.title}</h3>
+              <p>{w.description}</p>
+              <a href="/contact" class="btn btn--dark workshop-cta">Contact Us to Sign Up</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DISCOUNTS ===== -->
+  <section class="section section--tan">
+    <div class="container discount-section">
+      <h2>Workshop Discounts</h2>
+      <ul>
+        <li>10% discount for carpooling, walking, or biking to a workshop</li>
+        <li>10% discount for bringing a friend</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== CONSULTING ===== -->
+  <section class="section section--white">
+    <div class="container consulting-section">
+      <div>
+        <h2>Consulting &amp; Design Services</h2>
+        <p>
+          Eli Adadow brings decades of hands-on natural building experience to every project.
+          Whether you're designing a new home, adding an earthen structure to your property,
+          or seeking guidance on materials and methods, Eli offers personalized consulting
+          tailored to your vision and site.
+        </p>
+        <ul>
+          <li><strong>Initial consultation:</strong> Free</li>
+          <li><strong>Ongoing consulting fees:</strong> Based on project type — contact for details</li>
+        </ul>
+        <a href="/contact" class="btn btn--dark" style="margin-top: 1.5rem;">Schedule a Consultation</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .section-heading {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    margin-bottom: 2.5rem;
+  }
+
+  .workshop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .workshop-card {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .workshop-card:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .placeholder-img {
+    background: #d6cbbf;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 0.85rem;
+    font-style: italic;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .workshop-body h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .workshop-body p {
+    color: var(--color-text-light);
+    margin-bottom: 1.25rem;
+  }
+
+  .discount-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .discount-section ul {
+    padding-left: 1.4rem;
+    color: var(--color-text-light);
+    line-height: 2;
+  }
+
+  .consulting-section h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    margin-bottom: 1rem;
+  }
+
+  .consulting-section p {
+    color: var(--color-text-light);
+    max-width: 680px;
+    margin-bottom: 1.25rem;
+  }
+
+  .consulting-section ul {
+    padding-left: 1.4rem;
+    color: var(--color-text-light);
+    line-height: 2;
+  }
+
+  @media (max-width: 768px) {
+    .workshop-card {
+      grid-template-columns: 1fr;
+    }
+
+    .placeholder-img {
+      min-height: 180px;
+    }
+  }
+</style>

@@ -1,0 +1,197 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contact" description="Get in touch with Ancient Earth School of Natural Building to sign up for a workshop or ask about consulting services.">
+
+  <div class="page-hero">
+    <h1>Contact Us</h1>
+    <p>Sign up for a workshop or ask about consulting and design services.</p>
+  </div>
+
+  <section class="section section--white">
+    <div class="container contact-layout">
+
+      <!-- ===== FORM ===== -->
+      <div class="form-wrap">
+        <h2>Send a Message</h2>
+        <p class="form-intro">
+          Use this form to inquire about workshop registration, consulting services, or
+          any questions about natural building. We'll get back to you as soon as possible.
+        </p>
+
+        <!-- Replace YOUR_FORM_ID with your Formspree form ID after setup -->
+        <form
+          action="https://formspree.io/f/YOUR_FORM_ID"
+          method="POST"
+          class="contact-form"
+        >
+          <div class="field">
+            <label for="name">Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" required autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" required autocomplete="email" />
+          </div>
+
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Workshop inquiry, consulting question, etc." />
+          </div>
+
+          <div class="field">
+            <label for="message">Message <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+
+          <!-- hCaptcha widget — replace with your sitekey after setup -->
+          <div class="h-captcha" data-sitekey="YOUR_HCAPTCHA_SITEKEY"></div>
+          <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+
+          <button type="submit" class="btn btn--dark submit-btn">Send Message</button>
+        </form>
+      </div>
+
+      <!-- ===== CONTACT INFO ===== -->
+      <aside class="contact-info">
+        <h2>Get In Touch</h2>
+        <div class="info-block">
+          <h3>Email</h3>
+          <a href="mailto:ancientearth@whidbey.com">ancientearth@whidbey.com</a>
+        </div>
+        <div class="info-block">
+          <h3>Location</h3>
+          <p>Langley, Whidbey Island, WA</p>
+        </div>
+        <div class="info-block">
+          <h3>Workshop Sign-Ups</h3>
+          <p>
+            To register for a workshop, send us a message using the form or email us directly.
+            Check the <a href="/calendar">Calendar of Events</a> for upcoming dates.
+          </p>
+        </div>
+        <div class="info-block">
+          <h3>Consulting</h3>
+          <p>
+            Initial consultations are free. Reach out to discuss your project and we'll
+            find the right approach together.
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .form-wrap h2,
+  .contact-info h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-intro {
+    color: var(--color-text-light);
+    margin-bottom: 2rem;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  label span {
+    color: var(--color-accent);
+  }
+
+  input, textarea {
+    padding: 0.65rem 0.85rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-text);
+    border-radius: 0;
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .submit-btn {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+  }
+
+  .h-captcha {
+    margin-top: 0.25rem;
+  }
+
+  /* Contact info sidebar */
+  .contact-info {
+    background: #f2ede6;
+    padding: 2rem;
+    border: 1px solid var(--color-border);
+  }
+
+  .info-block {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .info-block h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-accent);
+    margin-bottom: 0.35rem;
+  }
+
+  .info-block p,
+  .info-block a {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+    line-height: 1.6;
+  }
+
+  .info-block a {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 900px) {
+    .contact-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,248 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Home" description="Ancient Earth School of Natural Building — hands-on natural building workshops, consulting, and education on Whidbey Island, WA.">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Earthen Building &amp; Architecture</h1>
+      <p class="hero-tagline">
+        Emboldening ourselves to live on, in and with the earth —<br/>
+        working with the earth instead of against it.
+      </p>
+      <div class="hero-ctas">
+        <a href="/offerings" class="btn btn--light">Learn More</a>
+        <a href="/calendar" class="btn btn--light">Find Out How</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTRO ===== -->
+  <section class="section section--white">
+    <div class="container two-col">
+      <div class="two-col__text">
+        <h2>Working With the Earth</h2>
+        <p>
+          At Ancient Earth School of Natural Building, we believe that sustainable living starts
+          with reconnecting to the materials beneath our feet. Through hands-on workshops and
+          community projects, we teach the ancient art of earthen construction — cob, adobe,
+          slip straw, and more.
+        </p>
+        <p>
+          Whether you're dreaming of building your own home, crafting a backyard oven, or simply
+          curious about natural materials, our school offers a welcoming, experiential environment
+          to learn and grow.
+        </p>
+        <a href="/offerings" class="btn btn--dark" style="margin-top: 1.5rem;">View Our Offerings</a>
+      </div>
+      <div class="two-col__image placeholder-img">
+        <span>Hero / Project Photo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WORKSHOPS HIGHLIGHT ===== -->
+  <section class="section section--tan">
+    <div class="container">
+      <h2 class="section-heading">Our Workshops</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>The Clay Oven Workshop</h3>
+          <p>Build a functional clay pizza oven from the ground up while learning the fundamentals of natural building materials.</p>
+        </div>
+        <div class="card">
+          <h3>Basics of Natural Building</h3>
+          <p>Explore cob, adobe, and slip straw through hands-on soil testing and wall-building with local materials.</p>
+        </div>
+        <div class="card">
+          <h3>Lite-Straw Clay Workshop</h3>
+          <p>Learn slip-straw construction — ideal for the Pacific Northwest climate — from material sourcing to finished walls.</p>
+        </div>
+        <div class="card">
+          <h3>Clay Oven Cooking Class</h3>
+          <p>Fire up the oven and learn to bake bread, pizza, and more. Bring your toppings and leave with new skills.</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top: 2.5rem;">
+        <a href="/calendar" class="btn btn--dark">See Upcoming Events</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT TEASER ===== -->
+  <section class="section section--white">
+    <div class="container two-col two-col--reverse">
+      <div class="two-col__image placeholder-img">
+        <span>About / Eli Photo</span>
+      </div>
+      <div class="two-col__text">
+        <h2>About Eli Adadow</h2>
+        <p>
+          Eli has been practicing and teaching natural building since 1998. Based on Whidbey Island,
+          Washington, the Ancient Earth School was founded on the belief that <em>"education is the
+          key to change"</em> — and that everyone is a natural builder at heart.
+        </p>
+        <a href="/about" class="btn btn--dark" style="margin-top: 1.5rem;">Read Eli's Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT CTA ===== -->
+  <section class="section section--tan contact-cta">
+    <div class="container" style="text-align: center;">
+      <h2>Ready to Get Your Hands in the Earth?</h2>
+      <p>Sign up for a workshop or reach out with questions about consulting and design services.</p>
+      <a href="/contact" class="btn btn--dark" style="margin-top: 1.5rem;">Get In Touch</a>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  /* ---- Hero ---- */
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #6b5b45 url('/images/hero.jpg') center/cover no-repeat;
+    text-align: center;
+    color: #fff;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--color-hero-overlay);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 2rem 1.5rem;
+    max-width: 750px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    color: #fff;
+    margin-bottom: 1.25rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+
+  .hero-tagline {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    opacity: 0.92;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ---- Two-col layout ---- */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .two-col--reverse {
+    direction: rtl;
+  }
+
+  .two-col--reverse > * {
+    direction: ltr;
+  }
+
+  .two-col__text h2 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    margin-bottom: 1rem;
+  }
+
+  .two-col__text p {
+    color: var(--color-text-light);
+    margin-bottom: 0.75rem;
+  }
+
+  /* ---- Placeholder image box ---- */
+  .placeholder-img {
+    background: #d6cbbf;
+    border-radius: 2px;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  /* ---- Section heading ---- */
+  .section-heading {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  /* ---- Cards ---- */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: var(--color-bg-white);
+    padding: 1.75rem;
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-accent);
+  }
+
+  .card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .card p {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+  }
+
+  /* ---- Contact CTA section ---- */
+  .contact-cta h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-cta p {
+    color: var(--color-text-light);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 768px) {
+    .two-col {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .two-col--reverse {
+      direction: ltr;
+    }
+
+    .placeholder-img {
+      min-height: 220px;
+    }
+  }
+</style>

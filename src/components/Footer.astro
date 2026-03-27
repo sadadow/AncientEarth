@@ -1,0 +1,96 @@
+---
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <p class="footer-name">Ancient Earth School of Natural Building</p>
+      <p>Langley, Whidbey Island, WA</p>
+      <a href="mailto:ancientearth@whidbey.com">ancientearth@whidbey.com</a>
+    </div>
+
+    <nav class="footer-nav">
+      <ul>
+        <li><a href="/offerings">Offerings</a></li>
+        <li><a href="/calendar">Calendar of Events</a></li>
+        <li><a href="/gallery">Gallery</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; {new Date().getFullYear()} Ancient Earth School of Natural Building. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-footer-bg);
+    color: var(--color-footer-text);
+    padding-top: 3rem;
+    margin-top: 0;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .footer-brand p,
+  .footer-brand a {
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .footer-name {
+    font-family: var(--font-heading);
+    font-size: 1.05rem !important;
+    color: #fff;
+    margin-bottom: 0.25rem;
+  }
+
+  .footer-brand a {
+    color: var(--color-footer-text);
+  }
+
+  .footer-brand a:hover {
+    color: #fff;
+  }
+
+  .footer-nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .footer-nav a {
+    font-size: 0.85rem;
+    color: var(--color-footer-text);
+    text-decoration: none;
+  }
+
+  .footer-nav a:hover {
+    color: #fff;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+  @media (max-width: 600px) {
+    .footer-inner {
+      flex-direction: column;
+    }
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Gallery items — Eli will manage these via the CMS once it's set up.
+// Each item: { src, alt, caption }
+const photos = [
+  { src: '', alt: 'Temple of Light slip straw sanctuary', caption: 'Temple of Light: Slip Straw in the Round, 2023' },
+  { src: '', alt: 'Clay oven build at Edmonds Community College', caption: 'Clay Pizza Oven — Edmonds Community College Garden' },
+  { src: '', alt: 'Pizza oven at the Whidbey Institute', caption: 'Pizza Oven — Whidbey Institute Medicinal Herb Garden' },
+  { src: '', alt: 'GoodCheer food bank oven project', caption: 'GoodCheer Food Bank Garden Oven' },
+  { src: '', alt: 'Earthen hermitage build', caption: 'Earthen Hermitage Built Into a Hill, Summer 2022' },
+  { src: '', alt: 'Langley Community Center campus', caption: 'Ancient Earth Campus — Langley Community Center' },
+];
+---
+
+<Layout title="Gallery" description="Photos of natural building projects by Ancient Earth School — clay ovens, cob structures, slip straw buildings on Whidbey Island, WA.">
+
+  <div class="page-hero">
+    <h1>Gallery</h1>
+    <p>A look at projects built by our community.</p>
+  </div>
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="gallery-grid">
+        {photos.map((photo) => (
+          <figure class="gallery-item">
+            {photo.src ? (
+              <img src={photo.src} alt={photo.alt} loading="lazy" />
+            ) : (
+              <div class="gallery-placeholder">
+                <span>{photo.alt}</span>
+              </div>
+            )}
+            <figcaption>{photo.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .gallery-item {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.03);
+  }
+
+  .gallery-placeholder {
+    width: 100%;
+    height: 260px;
+    background: #d6cbbf;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 0.85rem;
+    font-style: italic;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  figcaption {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+  }
+</style>

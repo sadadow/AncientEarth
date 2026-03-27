@@ -1,0 +1,140 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const posts = [
+  {
+    slug: 'recent-article-to-tiny-house-blog-site',
+    title: 'Recent article to Tiny House Blog Site',
+    date: 'February 6, 2024',
+    excerpt: 'A 20-foot diameter round slipstraw temple built summer 2023 — exploring slip straw construction methods, benefits, and sustainable building practices.',
+  },
+  {
+    slug: '2023-busy-summer',
+    title: '2023 Has Been a Busy Summer...',
+    date: 'July 23, 2023',
+    excerpt: 'A brief update featuring two oven builds and a slipstraw round sanctuary project.',
+  },
+  {
+    slug: 'summer-2022-earthen-hermitage',
+    title: 'Summer 2022 Earthen Hermitage Build into a Hill',
+    date: 'January 8, 2023',
+    excerpt: 'Documenting earthen construction projects including ovens and a small cob dwelling built into a hillside.',
+  },
+  {
+    slug: 'clay-pizza-oven-edmonds',
+    title: 'Clay Pizza Oven Build at the Edmonds Community College Garden',
+    date: 'July 20, 2022',
+    excerpt: 'Community oven reconstruction with volunteer participants at Edmonds Community College.',
+  },
+  {
+    slug: 'pizza-oven-whidbey-institute',
+    title: 'Pizza Oven at the Whidbey Institute',
+    date: 'June 19, 2022',
+    excerpt: 'Collaborative oven building in a medicinal herb garden at the Whidbey Institute.',
+  },
+  {
+    slug: 'langley-community-center-campus',
+    title: 'Langley Community Center / Ancient Earth Campus',
+    date: 'March 7, 2022',
+    excerpt: 'Outlining the campus establishment for experiential learning in natural building in Langley, WA.',
+  },
+  {
+    slug: 'spring',
+    title: 'Spring!',
+    date: 'February 21, 2022',
+    excerpt: 'Reflecting on winter building possibilities and announcing upcoming spring projects.',
+  },
+  {
+    slug: 'goodcheer-oven-project',
+    title: 'GoodCheer Oven Project',
+    date: 'June 23, 2020',
+    excerpt: 'Pandemic-era oven construction for a food bank garden — building community through clay and fire.',
+  },
+  {
+    slug: 'community-activities-sustainable-future',
+    title: 'Community Activities for a Sustainable Future',
+    date: 'June 17, 2020',
+    excerpt: 'Announcements about GoodCheer food bank garden developments and upcoming community projects.',
+  },
+];
+---
+
+<Layout title="Blog" description="Stories, project updates, and reflections from Ancient Earth School of Natural Building.">
+
+  <div class="page-hero">
+    <h1>Blog</h1>
+    <p>Stories, project updates, and reflections from the field.</p>
+  </div>
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="post-list">
+        {posts.map((post) => (
+          <article class="post-card">
+            <div class="post-meta">
+              <time>{post.date}</time>
+              <span class="post-author">by Richard Adadow</span>
+            </div>
+            <h2><a href={`/blog/${post.slug}`}>{post.title}</a></h2>
+            <p class="post-excerpt">{post.excerpt}</p>
+            <a href={`/blog/${post.slug}`} class="read-more">Read more →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .post-card {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .post-card:last-child {
+    border-bottom: none;
+  }
+
+  .post-meta {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .post-author {
+    margin-left: 0.75rem;
+  }
+
+  .post-card h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .post-card h2 a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .post-card h2 a:hover {
+    color: var(--color-accent);
+  }
+
+  .post-excerpt {
+    color: var(--color-text-light);
+    max-width: 680px;
+    margin-bottom: 1rem;
+  }
+
+  .read-more {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+</style>
